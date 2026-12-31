@@ -21,15 +21,13 @@ class C implements A, B {
         return A.super.saludo() + " y " + B.super.saludo();
     }
 }
-void main() {
-
-    //this.MetodosCadena();
-    //new Bloque2().test();
-    Figura f = new Circulo(10);
+void main() throws IOException {
 
 
-    var sald =new C().saludo();
-    IO.println(sald);
+    try(var reader = Files.newBufferedReader(Path.of("datos.txt"))) {
+
+        System.out.println(reader.readLine());
+    }
 
 }
 
