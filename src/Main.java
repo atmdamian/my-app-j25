@@ -23,14 +23,51 @@ class C implements A, B {
 }
 void main() throws InterruptedException {
 
-    var vt = Thread.startVirtualThread(()->{
-        IO.println("Hola desde virtual thread");
+    var vt1 = Thread.ofVirtual().start(() -> {
+        System.out.println("Hola desde virtual thread");
     });
-   
+    vt1.join();
+
+    var vt = Thread.startVirtualThread(()->{
+        IO.println("Hola desde virtual thread " + Thread.currentThread().isVirtual());
+    });
+
     vt.join();
     System.out.println("Main continúa");
 
+    var vt2 = Thread.ofVirtual().unstarted(() -> System.out.println("Hola"));
+    vt2.start();
 
+    // Platform thread
+    var pt = Thread.ofPlatform().start(() -> {});
+    System.out.println(pt.isVirtual());   // false
+
+// Virtual thread
+    var vt3 = Thread.ofVirtual().start(() -> {});
+    System.out.println(vt3.isVirtual());
+
+    var builder = Thread.ofVirtual()
+            .name("mi-virtual-", 0);   // nombre con prefijo y contador
+
+    var vt5 = builder.start(() -> {
+        System.out.println(Thread.currentThread().getName());
+    });
+    vt5.join();
+// mi-virtual-
+
+
+    var threads = new ArrayList<Thread>();
+    for (int i = 0; i < 10_000; i++) {
+        final int id = i;
+        var vt6 = Thread.ofVirtual()
+                .name("vt6-" + id)
+                .start(() -> {
+                    // tarea
+                    IO.println(id);
+                });
+        threads.add(vt6);
+    }
+    for (var t : threads) t.join();
 }
 
 public void MetodosCadena(){
