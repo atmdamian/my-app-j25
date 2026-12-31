@@ -21,13 +21,15 @@ class C implements A, B {
         return A.super.saludo() + " y " + B.super.saludo();
     }
 }
-void main() throws IOException {
+void main() throws InterruptedException {
 
+    var vt = Thread.startVirtualThread(()->{
+        IO.println("Hola desde virtual thread");
+    });
+   
+    vt.join();
+    System.out.println("Main continúa");
 
-    try(var reader = Files.newBufferedReader(Path.of("datos.txt"))) {
-
-        System.out.println(reader.readLine());
-    }
 
 }
 
